@@ -18,6 +18,10 @@
   <img src="https://img.shields.io/badge/not%20a%20medical%20device-research%20use%20only-lightgrey" alt="Not a medical device" />
 </p>
 
+<p align="center">
+  <b><a href="docs/pitch/Snug_Pitch_Deck_v4.pptx">📊 Pitch deck (PPTX)</a></b> · <b><a href="docs/TECHNICAL_DESIGN.md">Technical design</a></b> · <b><a href="#7-quick-start">Run the demo</a></b>
+</p>
+
 Snug helps people stay on CPAP through their first 90 nights and beyond. It fits the mask right on night one, hears how each night actually felt, and turns every comfort problem into a fix coordinated with the patient's equipment supplier, for any CPAP brand. Long term, Snug combines a custom mask interface, mask-mounted sensing and adaptive algorithms into one respiratory therapy ecosystem.
 
 ![Snug live demo: patient app and Care Console side by side](docs/screenshots/demo-side-by-side.png)
@@ -310,7 +314,7 @@ Snug_demo/
 │   ├── src/patient/        Snug Fit (face scanner), Night Coach, Progress
 │   ├── src/care/           Care Console
 │   └── public/site/        Product website and technical design (static HTML)
-├── docs/                   METHODS, TECHNICAL_DESIGN, VALIDATION, screenshots
+├── docs/                   METHODS, TECHNICAL_DESIGN, VALIDATION, figures, screenshots, pitch deck
 ├── .github/workflows/      Continuous integration (tests + build)
 ├── netlify.toml            Static deploy
 └── render.yaml             Server deploy
