@@ -265,7 +265,7 @@ The **Care Console** is licensed to equipment suppliers, whose revenue depends o
 
 | | Role | Background |
 |---|---|---|
-| **Yijun (Sissi) Lai** | Product & engineering | JHU Electrical & Computer Engineering; oxygen concentrator senior design project |
+| **Yijun (Sissi) Lai** | Product & engineering | JHU Electrical & Computer Engineering; millitary grade oxygen concentrator senior design project coop with NATO |
 | **Katherine Dong** | Clinical pilot & business | JHU Public Health & Economics; regulatory affairs, medtech marketing, clinical study start-up |
 
 ## 14. References
