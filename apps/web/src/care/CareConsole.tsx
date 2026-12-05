@@ -10,7 +10,7 @@ import {
   type RiskLevel,
 } from "@snug/core";
 import { api, useSnug } from "../data";
-import { Logo, ModeBadge, RiskPill, timeAgo, UsageChart } from "../ui";
+import { BackLink, HomeLink, ModeBadge, RiskPill, timeAgo, UsageChart } from "../ui";
 
 const ACTIONS: [CareActionType, string][] = [
   ["chin_strap", "Ship chin strap"],
@@ -53,12 +53,13 @@ export function CareConsole() {
     <div className="console">
       <header className="console-top">
         <div className="row">
-          <Logo size={30} />
+          <HomeLink size={30} />
           <span className="console-title">Care Console</span>
           <span className="muted console-sub">· Equipment supplier workspace · fictional patients</span>
         </div>
         <div className="row">
           <ModeBadge mode={mode} />
+          <BackLink />
           <button className="btn ghost small" onClick={() => api.reset()}>
             Reset demo
           </button>

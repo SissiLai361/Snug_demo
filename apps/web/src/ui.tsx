@@ -13,6 +13,23 @@ export function Logo({ size = 32, withName = true }: { size?: number; withName?:
   );
 }
 
+/** Logo that links back to the start page (target _top so it also works inside the /demo frames). */
+export function HomeLink({ size = 28 }: { size?: number }) {
+  return (
+    <a className="home-link" href="/" target="_top" aria-label="Snug, back to the start page" title="Back to the start page">
+      <Logo size={size} />
+    </a>
+  );
+}
+
+export function BackLink() {
+  return (
+    <a className="back-link" href="/" target="_top">
+      ← Start page
+    </a>
+  );
+}
+
 export function ModeBadge({ mode }: { mode: Mode }) {
   const text = mode === "live" ? "Live" : mode === "local" ? "Demo mode" : "Connecting…";
   return (

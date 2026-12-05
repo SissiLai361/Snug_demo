@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { MASK_LABEL } from "@snug/core";
 import { useSnug } from "../data";
-import { Logo, ModeBadge } from "../ui";
+import { BackLink, HomeLink, ModeBadge } from "../ui";
 import { CheckIn } from "./CheckIn";
 import { FitScreen } from "./FitScreen";
 import { Progress } from "./Progress";
@@ -20,8 +20,11 @@ export function PatientApp() {
   return (
     <div className="phone">
       <header className="phone-top">
-        <Logo size={28} />
-        <ModeBadge mode={mode} />
+        <HomeLink size={28} />
+        <div className="row">
+          <ModeBadge mode={mode} />
+          <BackLink />
+        </div>
       </header>
       <div className="demo-switch">
         <label>
