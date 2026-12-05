@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <b><a href="docs/pitch/Snug_Pitch_Deck_v4.pptx">📊 Pitch deck (PPTX)</a></b> · <b><a href="docs/TECHNICAL_DESIGN.md">Technical design</a></b> · <b><a href="#7-quick-start">Run the demo</a></b>
+  <b><a href="https://snug-demo.netlify.app/">▶️ Try the live demo</a></b> · <b><a href="docs/pitch/Snug_Pitch_Deck_v4.pptx">📊 Pitch deck (PPTX)</a></b> · <b><a href="docs/TECHNICAL_DESIGN.md">Technical design</a></b> · <b><a href="#7-quick-start">Run the demo</a></b>
 </p>
 
 Snug helps people stay on CPAP through their first 90 nights and beyond. It fits the mask right on night one, hears how each night actually felt, and turns every comfort problem into a fix coordinated with the patient's equipment supplier, for any CPAP brand. Long term, Snug combines a custom mask interface, mask-mounted sensing and adaptive algorithms into one respiratory therapy ecosystem.
@@ -245,6 +245,8 @@ Nothing is clinically validated yet. **[docs/VALIDATION.md](docs/VALIDATION.md)*
 | Software | Does it stay within its safety boundaries? | Automated tests on every change (CI) |
 
 ## 7. Quick start
+
+**No install needed:** open **[snug-demo.netlify.app](https://snug-demo.netlify.app/)**. Choose *Live demo* to see the patient app and Care Console side by side. The hosted version runs in demo mode, so data stays in your browser; open it on HTTPS (as linked) so the phone camera works for the face scan. To run it yourself with live phone-to-laptop sync:
 
 **Requirements:** [Node.js](https://nodejs.org) 20 or newer.
 
