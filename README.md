@@ -135,6 +135,18 @@ The 100 µA night average is an assumption that leaves headroom. The target is *
 
 **Design constraints.** Under 10 g so it doesn't pull the mask. No contact with skin or airflow. Mounts on the four mask styles through style-specific adapters. Wipe-clean housing. Therapy must keep working normally if the Clip is missing, flat or disconnected.
 
+**Circuit and board (concept).** The whole circuit runs directly from one coin cell with no voltage regulator: the BLE chip and both sensors work from 1.7–3.6 V. The two sensors share one I²C bus, and the motion sensor wakes the chip with an interrupt only when the mask moves.
+
+<p align="center">
+  <img src="docs/figures/clip-schematic.svg" alt="Snug Clip reference schematic: CR2032 coin cell with reverse-polarity MOSFET feeding VDD; nRF52832 BLE SoC with 32 MHz and 32.768 kHz crystals, chip antenna with pi matching, status LED and SWD test pads; BMI270 IMU and SHT40 temperature/humidity sensor on a shared I2C bus with 4.7 kOhm pull-ups; IMU interrupt to the MCU" width="900">
+  <br><sub>Reference schematic, concept rev 0. Not a fabricated or tested circuit; part numbers are examples of the component class.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/figures/clip-pcb.svg" alt="Snug Clip PCB layout concept: 26 x 22 mm board with MCU, crystals, IMU, SHT40 at a slotted edge, chip antenna with keep-out on top; CR2032 holder on the bottom; side view of the housing, PCB, battery and mask adapter stack" width="900">
+  <br><sub>PCB placement study, approximately to scale (26 × 22 mm). Not a routed board. Key layout choices: antenna on the board edge with no copper under it, humidity sensor on a slotted edge so the chip's heat doesn't skew readings, and the motion sensor rigidly mounted near the clip pivot.</sub>
+</p>
+
 ## 3. What is built and what is proposed
 
 | Product | What it does | Status |
