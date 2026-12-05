@@ -1,0 +1,17 @@
+# Netlify: static hosting of the web app (no server).
+# The app runs in "demo mode": data stays in each visitor's browser, and the
+# /demo side-by-side view still syncs between its two panels.
+# For live phone + laptop sync, deploy with render.yaml instead.
+[build]
+  command = "npm run build -w packages/core && npm run build -w apps/web"
+  publish = "apps/web/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page app routes (/patient, /care, /demo). Real files such as
+# /site/index.html are served first because Netlify only rewrites missing paths.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

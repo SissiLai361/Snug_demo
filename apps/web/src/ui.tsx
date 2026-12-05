@@ -14,9 +14,9 @@ export function Logo({ size = 32, withName = true }: { size?: number; withName?:
 }
 
 export function ModeBadge({ mode }: { mode: Mode }) {
-  const text = mode === "live" ? "Live" : mode === "local" ? "Offline demo (this browser)" : "Connecting…";
+  const text = mode === "live" ? "Live" : mode === "local" ? "Demo mode" : "Connecting…";
   return (
-    <span className={`mode mode-${mode}`} title={mode === "local" ? "No server found. Data stays in this browser and syncs between its tabs." : ""}>
+    <span className={`mode mode-${mode}`} title={mode === "local" ? "No server: data stays in this browser and syncs between its tabs. Deploy with the server for phone-to-laptop sync." : ""}>
       <span className="dot" /> {text}
     </span>
   );

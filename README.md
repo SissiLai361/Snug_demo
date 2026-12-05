@@ -39,16 +39,20 @@ Snug never diagnoses and never changes therapy settings. It recommends; a suppli
 
 ## Try it
 
-Requires Node.js 20 or newer.
+**Online:** _[add your deployed link here]_ (see "Deploy" below).
+
+**On your own computer:** requires [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
+git clone https://github.com/SissiLai361/Snug_demo.git
+cd Snug_demo
 npm install
 npm run dev
 ```
 
-Then open:
+Keep that terminal open. While it is running, these pages work in your browser (they will not open from GitHub, because they point to your own computer):
 
-| Page | URL |
+| Page | Local address |
 |---|---|
 | Start page | http://localhost:5173 |
 | **Side-by-side demo** | http://localhost:5173/demo |
@@ -56,7 +60,7 @@ Then open:
 | Care Console | http://localhost:5173/care |
 | Product website | http://localhost:5173/site/index.html |
 
-The face scan uses your webcam (allowed on `localhost`). Phones only allow the camera on HTTPS sites, so to use a real phone, deploy first (below).
+The face scan uses your webcam (browsers allow it on `localhost`). Phones only allow the camera on HTTPS sites, so to use a real phone, deploy first.
 
 Other commands:
 
@@ -66,11 +70,14 @@ npm run build   # production build
 npm start       # serves everything on http://localhost:8787
 ```
 
-If the server isn't running, the web app switches to an **offline demo mode**: data stays in that browser and syncs between its tabs. The badge in the corner says which mode you're in.
+If no server is reachable, the web app runs in **demo mode**: data stays in that browser and syncs between its tabs. The badge in the corner shows which mode you're in.
 
-### Deploy for a phone + laptop demo
+### Deploy
 
-On [Render](https://render.com): **New → Blueprint →** choose this repository. `render.yaml` builds the app and serves it, with live sync, on one HTTPS address. Open `/patient` on a phone and `/care` on a laptop.
+| Option | Best for | How |
+|---|---|---|
+| **Netlify** (static) | A link judges can open any time | Add new site → Import from GitHub → this repo. `netlify.toml` sets everything. Runs in demo mode (no phone-to-laptop sync). |
+| **Render** (with server) | Presenting with a real phone and a laptop | New → Blueprint → this repo. `render.yaml` sets everything. Live sync between devices. The free tier sleeps when idle; open it a minute early. |
 
 ## Demo walkthrough (about 60 seconds)
 
