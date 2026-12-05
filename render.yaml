@@ -1,0 +1,14 @@
+# One-click deploy on Render (https://render.com): New > Blueprint > pick this repo.
+# The server serves the web app and the live-sync WebSocket on one HTTPS URL,
+# so the phone camera works and phone + laptop stay in sync.
+services:
+  - type: web
+    name: snug-demo
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
