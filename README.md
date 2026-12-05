@@ -61,6 +61,16 @@ Today's tools are tied to one machine brand and see only machine data. Nobody he
 
 Auto-adjusting pressure, humidification and leak compensation already exist in commercial machines. **Snug's differentiation is how the interface, the sensing and the algorithms work together**, starting with what the machine cannot measure: how the night felt to the patient. Full engineering plan: **[docs/TECHNICAL_DESIGN.md](docs/TECHNICAL_DESIGN.md)**.
 
+### 2.1 Research foundation
+
+Snug's mask personalization builds on published work in computational mask design:
+
+- **Custom cushions reduce leaks and pressure hotspots.** Lu et al. (2024) designed a personalized cushion on a standard full-face frame from 3D face scans and optimized it with finite-element simulation. It produced less leakage and more even contact pressure than a commercial full-face mask (BMC F2). The key idea: fit the cushion to the face **in its compressed state** during therapy, not its resting shape.
+- **Faces move at night.** In the same study, a cushion optimized across three facial expressions kept pressure more even across all of them than one optimized for a single expression.
+- **Straps matter too.** Martelly et al. (2025) showed with finite-element analysis that an X-strap layout spreads stress on the face more evenly than the original strap.
+
+**What Snug adds:** reaching this from a phone. Today, Snug Fit takes four iris-scaled measurements to choose the mask style and size. Next, it will scan several expressions, build a 3D face mesh and simulate cushion compression to choose the fit with the lowest, most even pressure. That is the foundation for Snug Custom. Details and the full comparison: [Prior work](docs/TECHNICAL_DESIGN.md#prior-work-we-build-on) · [References](#14-references).
+
 ## 3. What is built and what is proposed
 
 | Product | What it does | Status |
