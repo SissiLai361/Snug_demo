@@ -9,6 +9,8 @@ export type SleepPosition = "side" | "back" | "stomach";
 export type MaskType = "nasal_pillows" | "nasal" | "full_face";
 export type MaskSize = "S" | "M" | "L";
 export type Phase = "start" | "optimize";
+/** Snug patient packages, as proposed on the Snug website. */
+export type SnugPlan = "Discover" | "Start" | "Optimize" | "360";
 
 /** One night of therapy. `night` is the therapy night number (1 = first night). */
 export interface Night {
@@ -76,6 +78,7 @@ export interface Patient {
   name: string;
   age: number;
   phase: Phase;
+  plan: SnugPlan;
   /** Therapy night the patient is on now (the next night to be recorded). */
   currentNight: number;
   sleepPosition: SleepPosition;

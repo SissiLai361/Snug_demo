@@ -34,7 +34,7 @@ export function PatientApp() {
             ))}
           </select>
         </label>
-        <span className="muted small">Mask: {MASK_LABEL[patient.fit?.maskType ?? patient.currentMask]}</span>
+        <span className="muted small">Snug {patient.plan} · {MASK_LABEL[patient.fit?.maskType ?? patient.currentMask]}</span>
       </div>
 
       <main className="phone-body">
@@ -46,7 +46,7 @@ export function PatientApp() {
       <nav className="tabs" aria-label="Snug sections">
         {(
           [
-            ["today", "Coach"],
+            ["today", "Night Coach"],
             ["fit", "Fit"],
             ["progress", "Progress"],
           ] as [Tab, string][]

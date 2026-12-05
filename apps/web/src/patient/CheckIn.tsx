@@ -39,7 +39,7 @@ export function CheckIn({ patient, onGoFit }: { patient: Patient; onGoFit: () =>
   if (reply) {
     return (
       <section className="stack">
-        <p className="eyebrow">Night Coach</p>
+        <p className="eyebrow">Snug Night Coach</p>
         <div className="card coach">
           <h2>{reply.headline}</h2>
           <p>{reply.message}</p>

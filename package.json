@@ -2,7 +2,7 @@
   "name": "snug",
   "private": true,
   "version": "0.1.0",
-  "description": "Snug — sleep apnea treatment you don't feel. Hackathon demo: Snug Fit, Snug Coach and Snug Care.",
+  "description": "Snug: sleep apnea treatment you don't feel. Prototype of Snug Fit, Night Coach and the Care Console (JHU WiCS Hackathon 2026).",
   "workspaces": [
     "packages/core",
     "server",

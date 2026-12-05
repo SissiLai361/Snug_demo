@@ -54,8 +54,8 @@ export function CareConsole() {
       <header className="console-top">
         <div className="row">
           <Logo size={30} />
-          <span className="console-title">Care</span>
-          <span className="muted">· Demo supplier · fictional patients</span>
+          <span className="console-title">Care Console</span>
+          <span className="muted">· Equipment supplier workspace · fictional patients</span>
         </div>
         <div className="row">
           <ModeBadge mode={mode} />
@@ -80,9 +80,9 @@ export function CareConsole() {
             <thead>
               <tr>
                 <th>Patient</th>
-                <th>Night</th>
+                <th>Plan · night</th>
                 <th className="num-col">7-night avg</th>
-                <th>Latest concern</th>
+                <th className="concern-col">Latest concern</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -104,9 +104,9 @@ export function CareConsole() {
                       <strong>{p.name}</strong>, {p.age}
                       {p.fitCheckRequest && <span className="flag">Fit check requested</span>}
                     </td>
-                    <td>{p.phase === "start" ? `${p.currentNight - 1} of 90` : "Long-term"}</td>
+                    <td>{p.plan} · {p.phase === "start" ? `${p.currentNight - 1}/90` : "long-term"}</td>
                     <td className="num-col">{a.last7Avg} h</td>
-                    <td>{concern}</td>
+                    <td className="concern-col">{concern}</td>
                     <td>
                       <RiskPill level={r.level} label={r.label} /> <span className="score">{r.score}</span>
                     </td>
