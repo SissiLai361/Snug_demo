@@ -65,6 +65,11 @@ Auto-adjusting pressure, humidification and leak compensation already exist in c
 
 Snug's mask personalization builds on published work in computational mask design:
 
+<p align="center">
+  <img src="docs/figures/custom-fit-concept.svg" alt="Concept illustration: a standard cushion creates pressure hotspots on the nose bridge and chin and leaks at the cheeks; a custom-fit cushion shaped to the compressed face gives lower, more even pressure and a full seal" width="820">
+  <br><sub><i>Concept illustration by the Snug team (not measured data), based on the idea in Lu et al. 2024. For the study's measured pressure maps across facial expressions, see Figure 9 of the <a href="https://sutd-cgl.github.io/supp/Publication/papers/2024-SMI-MaskDesign.pdf">paper</a>.</i></sub>
+</p>
+
 - **Custom cushions reduce leaks and pressure hotspots.** Lu et al. (2024) designed a personalized cushion on a standard full-face frame from 3D face scans and optimized it with finite-element simulation. It produced less leakage and more even contact pressure than a commercial full-face mask (BMC F2). The key idea: fit the cushion to the face **in its compressed state** during therapy, not its resting shape.
 - **Faces move at night.** In the same study, a cushion optimized across three facial expressions kept pressure more even across all of them than one optimized for a single expression.
 - **Straps matter too.** Martelly et al. (2025) showed with finite-element analysis that an X-strap layout spreads stress on the face more evenly than the original strap.

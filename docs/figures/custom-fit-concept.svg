@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <radialGradient id="hot"><stop offset="0" stop-color="#e5483b" stop-opacity="0.95"/><stop offset="1" stop-color="#e5483b" stop-opacity="0"/></radialGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a4d"/></marker>
+    <marker id="leak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b82c4"/></marker>
+  </defs>
+  <rect width="960" height="520" rx="18" fill="#fbf6ee"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2a4d">Why a custom-fit cushion helps</text>
+  <text x="480" y="62" text-anchor="middle" font-size="13" fill="#5b6280">Concept illustration (not measured data) · idea from Lu et al. 2024</text>
+
+  <!-- Panel A -->
+  <g transform="translate(70,90)">
+    <rect width="380" height="340" rx="14" fill="#ffffff" stroke="#e3dccf"/>
+    <text x="190" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2a4d">Standard cushion</text>
+    <!-- face -->
+    <path d="M190,50 C255,50 285,110 282,165 C279,225 240,265 190,268 C140,265 101,225 98,165 C95,110 125,50 190,50 Z" fill="#f3e3d3" stroke="#c9b29b" stroke-width="2"/>
+    <path d="M180,120 C178,150 172,170 168,182 C180,190 200,190 212,182 C208,170 202,150 200,120" fill="none" stroke="#b39579" stroke-width="2"/>
+    <path d="M165,218 Q190,230 215,218" fill="none" stroke="#b39579" stroke-width="2"/>
+    <!-- generic symmetric cushion, doesn't follow face -->
+    <path d="M190,98 C245,108 262,190 245,236 C232,262 148,262 135,236 C118,190 135,108 190,98 Z" fill="none" stroke="#1f2a4d" stroke-width="7" stroke-opacity="0.85"/>
+    <!-- hotspots -->
+    <circle cx="190" cy="104" r="24" fill="url(#hot)"/>
+    <circle cx="190" cy="254" r="22" fill="url(#hot)"/>
+    <!-- leaks -->
+    <path d="M250,150 L300,130" stroke="#3b82c4" stroke-width="3" marker-end="url(#leak)"/>
+    <path d="M128,150 L80,130" stroke="#3b82c4" stroke-width="3" marker-end="url(#leak)"/>
+    <text x="190" y="300" text-anchor="middle" font-size="13" fill="#1f2a4d">Pressure piles up on the nose bridge and chin;</text>
+    <text x="190" y="318" text-anchor="middle" font-size="13" fill="#1f2a4d">gaps at the cheeks leak air</text>
+  </g>
+
+  <!-- Panel B -->
+  <g transform="translate(510,90)">
+    <rect width="380" height="340" rx="14" fill="#ffffff" stroke="#e3dccf"/>
+    <text x="190" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1f2a4d">Custom-fit cushion</text>
+    <path d="M190,50 C255,50 285,110 282,165 C279,225 240,265 190,268 C140,265 101,225 98,165 C95,110 125,50 190,50 Z" fill="#f3e3d3" stroke="#c9b29b" stroke-width="2"/>
+    <path d="M180,120 C178,150 172,170 168,182 C180,190 200,190 212,182 C208,170 202,150 200,120" fill="none" stroke="#b39579" stroke-width="2"/>
+    <path d="M165,218 Q190,230 215,218" fill="none" stroke="#b39579" stroke-width="2"/>
+    <!-- contoured cushion with even pressure band -->
+    <path d="M190,100 C214,102 226,128 238,150 C252,176 254,210 238,236 C222,258 158,258 142,236 C126,210 128,176 142,150 C154,128 166,102 190,100 Z" fill="none" stroke="#f58f7c" stroke-width="16" stroke-opacity="0.45"/>
+    <path d="M190,100 C214,102 226,128 238,150 C252,176 254,210 238,236 C222,258 158,258 142,236 C126,210 128,176 142,150 C154,128 166,102 190,100 Z" fill="none" stroke="#1f2a4d" stroke-width="5"/>
+    <text x="190" y="300" text-anchor="middle" font-size="13" fill="#1f2a4d">Shaped to the face as it is compressed by the mask:</text>
+    <text x="190" y="318" text-anchor="middle" font-size="13" fill="#1f2a4d">lower, more even pressure and a full seal</text>
+  </g>
+
+  <!-- legend -->
+  <g transform="translate(250,460)" font-size="13" fill="#1f2a4d">
+    <circle cx="8" cy="0" r="9" fill="url(#hot)"/><text x="24" y="5">Pressure hotspot</text>
+    <line x1="170" y1="0" x2="200" y2="0" stroke="#3b82c4" stroke-width="3" marker-end="url(#leak)"/><text x="210" y="5">Air leak</text>
+    <line x1="300" y1="0" x2="330" y2="0" stroke="#f58f7c" stroke-width="12" stroke-opacity="0.45"/><text x="340" y="5">Even contact pressure</text>
+  </g>
+  <text x="480" y="500" text-anchor="middle" font-size="12" fill="#5b6280">Snug path: phone scan → several expressions → 3D face mesh → simulated compression → Snug Custom cushion</text>
+</svg>
