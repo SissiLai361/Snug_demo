@@ -1,0 +1,24 @@
+{
+  "name": "snug",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Snug — sleep apnea treatment you don't feel. Hackathon demo: Snug Fit, Snug Coach and Snug Care.",
+  "workspaces": [
+    "packages/core",
+    "server",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run build -w packages/core && concurrently -n server,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w apps/web\"",
+    "build": "npm run build -w packages/core && npm run build -w apps/web && npm run build -w server",
+    "start": "npm run start -w server",
+    "test": "npm run test -w packages/core && npm run test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
