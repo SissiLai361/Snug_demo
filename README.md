@@ -68,7 +68,7 @@ Auto-adjusting pressure, humidification and leak compensation already exist in c
 | **Snug Fit** | Phone face scan (478 landmarks, iris-scaled) → four facial measurements → scores and sizes all four mask styles: nasal pillows, nasal, oronasal (full face), total face | ✅ Working prototype |
 | **Snug Night Coach** | 10-second morning check-in → one clear next step, a fit-check request, progress toward Medicare's 90-day criterion | ✅ Working prototype |
 | **Snug Care Console** | Supplier workspace: patients ranked by a transparent dropout-risk score, one-click fixes, live updates | ✅ Working prototype |
-| Snug Custom | Patient-specific silicone cushion on a reusable frame (scan → geometry → parametric CAD → simulation → manufacture) | 📐 Proposed |
+| Snug Custom | Patient-specific silicone cushion on a reusable frame (scan → geometry → parametric CAD → simulation → manufacture), building on published custom-fit PAP mask research | 📐 Proposed |
 | Snug Clip | External mask accessory: IMU, temperature, humidity, BLE | 📐 Proposed |
 | Snug Adapt | Multimodal fusion to separate mask problems from respiratory events; personalized support | 📐 Proposed |
 | Snug Air | Future PAP machine with a fast embedded control loop and independent safety controls | 📐 Proposed |
@@ -258,7 +258,8 @@ The **Care Console** is licensed to equipment suppliers, whose revenue depends o
 1. **Now:** Snug Fit, Night Coach and Care Console prototype (this repository).
 2. **Next 3 months:** bench study of measurement accuracy; interviews with equipment suppliers and CPAP users; recruit a clinical advisor and a pilot site.
 3. **By month 12:** 50-patient pilot vs usual care; first paid supplier trial; Snug Clip prototype.
-4. **Later:** Snug Custom cushions, multimodal fusion research, regulatory pathway for sensor features, Snug Air.
+4. **Next for Snug Fit:** scan several facial expressions (neutral, mouth open, relaxed jaw), build a 3D face mesh, and simulate cushion compression to pick the style and size with the lowest, most even contact pressure ([prior work](docs/TECHNICAL_DESIGN.md#prior-work-we-build-on)).
+5. **Later:** Snug Custom cushions, multimodal fusion research, regulatory pathway for sensor features, Snug Air.
 
 ## 13. Team
 
@@ -274,6 +275,11 @@ The **Care Console** is licensed to equipment suppliers, whose revenue depends o
 - Variability in CPAP adherence by age and sex among 789,260 US patients (telemonitoring data). [PMC7803941](https://pmc.ncbi.nlm.nih.gov/articles/PMC7803941/)
 - Mask side-effects in long-term CPAP patients impact adherence and sleepiness: the InterfaceVent real-life study. *Respiratory Research*, 2021. [PubMed 33451313](https://pubmed.ncbi.nlm.nih.gov/33451313/)
 - CMS Local Coverage Determination L33718: Positive airway pressure devices for obstructive sleep apnea.
+
+**Custom mask design**
+- Lu Y, Wang Y, Song P, Wong HS, Mok Y, Liu L. Computational design of custom-fit PAP masks. *Computers & Graphics* 122 (2024) 103998. [Paper](https://sutd-cgl.github.io/supp/Publication/papers/2024-SMI-MaskDesign.pdf) · [Code](https://github.com/zLyrikz/MaskDesign)
+- Martelly E, Rana S, Shimada K. Method for evaluating the fit of custom-fit CPAP masks using finite element analysis. *Computer Methods in Biomechanics and Biomedical Engineering* 28(11) (2025) 1800–1817.
+- Customized facial CPAP masks. [arXiv:1609.07049](https://arxiv.org/abs/1609.07049) (2016).
 
 **Tools and research resources**
 - Google MediaPipe Face Landmarker: [developers.google.com/mediapipe](https://developers.google.com/mediapipe/solutions/vision/face_landmarker)

@@ -72,6 +72,27 @@ A **standardized reusable frame with a customized, replaceable silicone cushion*
 
 Computationally designed custom cushions have research precedent. Our hypothesis is the combination of custom geometry with **continuous feedback after the patient starts using the mask**.
 
+#### Prior work we build on
+
+| Study | Key finding | What Snug takes from it |
+|---|---|---|
+| Lu, Wang, Song, Wong, Mok & Liu, *Computational design of custom-fit PAP masks*, Computers & Graphics 122 (2024) 103998. [Paper](https://sutd-cgl.github.io/supp/Publication/papers/2024-SMI-MaskDesign.pdf) · [code](https://github.com/zLyrikz/MaskDesign) | A personalized cushion on a generic full-face frame (BMC F2), optimized with finite-element simulation, gave lower leakage and more even contact pressure than the commercial mask in tests on four volunteers' face scans. The cushion should fit the face **in its compressed (deformed) state** during therapy, not its resting shape. | Snug Custom's "standard frame + custom cushion" design; evaluate fit after simulated compression, using leak gaps and peak/spread of contact pressure. |
+| Same paper, multi-expression extension | A cushion optimized across **three facial expressions** kept pressure more even across all three than one optimized for a single expression or the commercial mask. | Faces move at night (mouth opening, jaw shift) and change over months. Snug Fit should capture several expressions, and Snug Custom should design for all of them. |
+| Martelly, Rana & Shimada, *Method for evaluating the fit of custom-fit CPAP masks using finite element analysis*, Computer Methods in Biomechanics and Biomedical Engineering 28(11) (2025) 1800–1817 | A finite-element model can evaluate a custom mask's fit before fabrication; an X-strap configuration spread stress on the face more evenly than the original strap. | Headgear geometry is part of comfort, not only the cushion; include strap layout in simulation. |
+| Customized facial CPAP masks, [arXiv:1609.07049](https://arxiv.org/abs/1609.07049) (2016) | In a physics simulation, a mask interface fitted to a scanned face spread contact pressure more evenly than a generic mask designed for an average face. | Early evidence that scan-based personalization reduces pressure hotspots. |
+
+#### From today's prototype to a custom cushion
+
+```mermaid
+flowchart LR
+    A["Today: Snug Fit<br/>4 iris-scaled measurements<br/>style + size"] --> B["Next: multi-expression scan<br/>neutral · mouth open · relaxed jaw<br/>3D face mesh"]
+    B --> C["Align a standard cushion<br/>simulate compression (FEM)"]
+    C --> D["Pressure map + leak gaps<br/>choose the style/size with the<br/>lowest, most even pressure"]
+    D --> E["Snug Custom<br/>optimize cushion geometry<br/>mold-friendly, standard frame"]
+```
+
+The open-source MaskDesign code is a possible starting point for steps C–E; its license must be checked before any reuse.
+
 ### 3.2 Snug Clip: connected mask accessory
 
 | Sensor | What it could measure |
@@ -147,7 +168,7 @@ These datasets have different subjects, conditions and purposes. They can suppor
 | Engineering objective | Metric |
 |---|---|
 | Better mask fit | Unintentional leak rate |
-| Lower facial discomfort | Peak contact pressure, comfort scores |
+| Lower facial discomfort | Peak contact pressure, evenness of pressure (standard deviation across the seal), comfort scores |
 | More accurate event identification | Sensitivity, specificity, false alarms |
 | Reliable physiological sensing | Error against clinical reference instruments |
 | Quieter operation | Sound pressure level |
