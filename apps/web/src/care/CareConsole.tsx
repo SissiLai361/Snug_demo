@@ -55,7 +55,7 @@ export function CareConsole() {
         <div className="row">
           <Logo size={30} />
           <span className="console-title">Care Console</span>
-          <span className="muted">· Equipment supplier workspace · fictional patients</span>
+          <span className="muted console-sub">· Equipment supplier workspace · fictional patients</span>
         </div>
         <div className="row">
           <ModeBadge mode={mode} />
@@ -76,6 +76,7 @@ export function CareConsole() {
         <section className="panel queue">
           <h2>Patient queue</h2>
           <p className="muted small">Ranked by dropout risk. Transparent rules, not a validated clinical model.</p>
+          <div className="table-wrap">
           <table>
             <thead>
               <tr>
@@ -115,6 +116,7 @@ export function CareConsole() {
               })}
             </tbody>
           </table>
+          </div>
 
           <h3>Live activity</h3>
           <ul className="activity">
@@ -197,7 +199,7 @@ function PatientDetail({ patient: p, risk }: { patient: Patient; risk: Risk }) {
       <h3>Mask</h3>
       <p>
         {p.fit
-          ? `Snug Fit: ${MASK_LABEL[p.fit.maskType]}, size ${p.fit.size}${p.fit.chinStrap ? " + chin strap" : ""} (nose ${p.fit.measurements.noseWidthMm} mm, ${p.fit.measurements.source})`
+          ? `Snug Fit: ${MASK_LABEL[p.fit.maskType]}, size ${p.fit.size}${p.fit.chinStrap ? " + chin strap" : ""} (${p.fit.options[0]?.sizedBy ?? ""}; ${p.fit.measurements.source === "camera" ? "face scan" : "entered by hand"})`
           : `${MASK_LABEL[p.currentMask]} · no Snug Fit scan yet`}
       </p>
 

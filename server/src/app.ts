@@ -109,7 +109,9 @@ export function createSnugServer() {
         id,
         {
           noseWidthMm: num(m.noseWidthMm, "noseWidthMm", 15, 70),
-          faceHeightMm: num(m.faceHeightMm, "faceHeightMm", 70, 180),
+          noseHeightMm: num(m.noseHeightMm, "noseHeightMm", 25, 90),
+          bridgeToLipMm: num(m.bridgeToLipMm, "bridgeToLipMm", 50, 140),
+          faceHeightMm: num(m.faceHeightMm, "faceHeightMm", 120, 260),
           source: m.source === "camera" ? "camera" : "manual",
         },
         {

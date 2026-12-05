@@ -1,6 +1,8 @@
 import { useState } from "react";
 import {
+  MASK_DESCRIPTION,
   MASK_LABEL,
+  MASK_SHORT,
   SYMPTOM_LABEL,
   type FitMeasurements,
   type FitResult,
@@ -18,11 +20,18 @@ const POSITIONS: [SleepPosition, string][] = [
 ];
 const CONCERNS: Symptom[] = ["mask_leak", "dry_mouth", "facial_pressure", "claustrophobia", "none"];
 
+type Dim = keyof Omit<FitMeasurements, "source">;
+const FIELDS: [Dim, string, number, number][] = [
+  ["noseWidthMm", "Nose width (nasal pillows)", 20, 55],
+  ["noseHeightMm", "Nose bridge to base of nose (nasal mask)", 30, 75],
+  ["bridgeToLipMm", "Nose bridge to below lower lip (oronasal)", 60, 120],
+  ["faceHeightMm", "Forehead to chin (total face)", 140, 230],
+];
+
 export function FitScreen({ patient }: { patient: Patient }) {
   const [measurements, setMeasurements] = useState<FitMeasurements | null>(null);
   const [manual, setManual] = useState(false);
-  const [nose, setNose] = useState(35);
-  const [height, setHeight] = useState(115);
+  const [dims, setDims] = useState<Record<Dim, number>>({ noseWidthMm: 34, noseHeightMm: 50, bridgeToLipMm: 86, faceHeightMm: 185 });
   const [position, setPosition] = useState<SleepPosition>(patient.sleepPosition);
   const [concern, setConcern] = useState<Symptom>("mask_leak");
   const [mouth, setMouth] = useState(false);
@@ -30,7 +39,7 @@ export function FitScreen({ patient }: { patient: Patient }) {
   const [error, setError] = useState("");
 
   const run = async () => {
-    const m = measurements ?? { noseWidthMm: nose, faceHeightMm: height, source: "manual" as const };
+    const m = measurements ?? { ...dims, source: "manual" as const };
     setError("");
     try {
       setResult(await api.fit(patient.id, m, { sleepPosition: position, concern, mouthBreather: mouth }));
@@ -49,14 +58,39 @@ export function FitScreen({ patient }: { patient: Patient }) {
             Size {result.size}
             {result.chinStrap && " + chin strap"}
           </p>
+          <p className="muted small match-desc">{MASK_DESCRIPTION[result.maskType]}</p>
           <ul className="tips">
             {result.reasons.map((r) => (
               <li key={r}>{r}</li>
             ))}
           </ul>
-          {result.alternative && <p className="muted small">Also worth trying: {MASK_LABEL[result.alternative].toLowerCase()}.</p>}
         </div>
-        <p className="muted small">Works across mask brands. Your supplier confirms the final choice; this is a demo matching rule, not a validated fitting tool.</p>
+
+        <p className="field-label">All four styles, for you</p>
+        <div className="styles">
+          {result.options.map((o) => (
+            <details key={o.maskType} className={`style-row rating-${o.rating.replace(/\s/g, "-").toLowerCase()}`}>
+              <summary>
+                <span className="style-name">{MASK_SHORT[o.maskType]}</span>
+                <span className="style-size">Size {o.size}</span>
+                <span className="style-rating">{o.rating}</span>
+              </summary>
+              <p className="muted small">{MASK_DESCRIPTION[o.maskType]}</p>
+              <p className="small">Sized by {o.sizedBy}.</p>
+              {o.notes.length > 0 && (
+                <ul className="tips small">
+                  {o.notes.map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
+              )}
+            </details>
+          ))}
+        </div>
+        <p className="muted small">
+          Works across mask brands. Each style is sized from a different measurement, and real sizes vary by manufacturer. Your
+          supplier confirms the final choice; this is a demo rule, not a validated fitting tool.
+        </p>
         <button className="btn ghost" onClick={() => { setResult(null); setMeasurements(null); }}>
           Scan again
         </button>
@@ -68,12 +102,20 @@ export function FitScreen({ patient }: { patient: Patient }) {
     <section className="stack">
       <p className="eyebrow">Snug Fit</p>
       <h1 className="greet">Find a mask that fits.</h1>
+      <p className="muted">
+        We compare all four mask styles: nasal pillows, nasal, oronasal (full face) and total face. Each one seals on a
+        different part of your face, so each is sized from a different measurement.
+      </p>
 
       {!manual && !measurements && <FaceScanner onMeasured={setMeasurements} />}
       {measurements && (
-        <p className="card ok">
-          Measured: nose {measurements.noseWidthMm} mm · face height {measurements.faceHeightMm} mm
-        </p>
+        <div className="card ok">
+          <p>Measured from your face scan:</p>
+          <p className="small">
+            Nose width {measurements.noseWidthMm} mm · nose height {measurements.noseHeightMm} mm · bridge to below lip{" "}
+            {measurements.bridgeToLipMm} mm · forehead to chin {measurements.faceHeightMm} mm
+          </p>
+        </div>
       )}
       {!measurements && (
         <button className="btn link" onClick={() => setManual((v) => !v)}>
@@ -82,14 +124,12 @@ export function FitScreen({ patient }: { patient: Patient }) {
       )}
       {manual && !measurements && (
         <div className="card two">
-          <label>
-            Nose width (mm)
-            <input type="number" min={20} max={55} value={nose} onChange={(e) => setNose(Number(e.target.value))} />
-          </label>
-          <label>
-            Face height, nose bridge to chin (mm)
-            <input type="number" min={80} max={150} value={height} onChange={(e) => setHeight(Number(e.target.value))} />
-          </label>
+          {FIELDS.map(([k, label, min, max]) => (
+            <label key={k}>
+              {label}, mm
+              <input type="number" min={min} max={max} value={dims[k]} onChange={(e) => setDims((d) => ({ ...d, [k]: Number(e.target.value) }))} />
+            </label>
+          ))}
         </div>
       )}
 
@@ -117,7 +157,7 @@ export function FitScreen({ patient }: { patient: Patient }) {
 
       {error && <p className="error">{error}</p>}
       <button className="btn primary" onClick={run} disabled={!measurements && !manual}>
-        Get my mask match
+        Compare mask styles
       </button>
     </section>
   );

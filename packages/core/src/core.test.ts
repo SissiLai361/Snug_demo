@@ -8,6 +8,7 @@ import {
   requestFitCheck,
   saveFit,
   seedState,
+  sizeFor,
   submitCheckIn,
   type Night,
 } from "./index.js";
@@ -44,37 +45,47 @@ describe("Medicare adherence", () => {
   });
 });
 
-describe("Mask matching", () => {
-  const m = { noseWidthMm: 34, faceHeightMm: 115, source: "manual" as const };
+describe("Mask matching across the four styles", () => {
+  const m = { noseWidthMm: 34, noseHeightMm: 50, bridgeToLipMm: 86, faceHeightMm: 185, source: "manual" as const };
 
-  it("gives nasal pillows to claustrophobic patients", () => {
+  it("always scores all four styles, best first", () => {
+    const r = recommendMask(m, { sleepPosition: "back", concern: "none", mouthBreather: false });
+    expect(r.options.map((o) => o.maskType).sort()).toEqual(["nasal", "nasal_pillows", "oronasal", "total_face"]);
+    expect(r.options[0].maskType).toBe(r.maskType);
+  });
+
+  it("gives nasal pillows to claustrophobic patients and rates total face lowest", () => {
     const r = recommendMask(m, { sleepPosition: "back", concern: "claustrophobia", mouthBreather: false });
     expect(r.maskType).toBe("nasal_pillows");
-    expect(r.size).toBe("M");
+    expect(r.options.at(-1)!.maskType).toBe("total_face");
+    expect(r.options.at(-1)!.rating).toBe("Less suited");
   });
 
-  it("gives a full-face mask to mouth breathers, sized by face height", () => {
+  it("gives an oronasal mask to mouth breathers, sized from bridge to below the lip", () => {
     const r = recommendMask(m, { sleepPosition: "back", concern: "dry_mouth", mouthBreather: true });
-    expect(r.maskType).toBe("full_face");
+    expect(r.maskType).toBe("oronasal");
     expect(r.size).toBe("M");
-    expect(r.alternative).toBe("nasal");
+    expect(r.alternative).toBe("total_face");
   });
 
-  it("adds a chin strap when claustrophobic and mouth breathing", () => {
+  it("adds a chin strap when a nasal-style mask wins for a mouth breather", () => {
     const r = recommendMask(m, { sleepPosition: "side", concern: "claustrophobia", mouthBreather: true });
+    expect(r.maskType).toBe("nasal_pillows");
     expect(r.chinStrap).toBe(true);
   });
 
-  it("sizes by nose width", () => {
-    const small = recommendMask({ ...m, noseWidthMm: 28 }, { sleepPosition: "stomach", concern: "none", mouthBreather: false });
-    const large = recommendMask({ ...m, noseWidthMm: 40 }, { sleepPosition: "stomach", concern: "none", mouthBreather: false });
-    expect(small.size).toBe("S");
-    expect(large.size).toBe("L");
+  it("sizes each style from its own measurement", () => {
+    expect(sizeFor("nasal_pillows", { ...m, noseWidthMm: 28 })).toBe("S");
+    expect(sizeFor("nasal", { ...m, noseHeightMm: 58 })).toBe("L");
+    expect(sizeFor("oronasal", { ...m, bridgeToLipMm: 76 })).toBe("S");
+    expect(sizeFor("total_face", { ...m, faceHeightMm: 200 })).toBe("L");
+    // changing nose width does not change an oronasal size
+    expect(sizeFor("oronasal", { ...m, noseWidthMm: 45 })).toBe(sizeFor("oronasal", m));
   });
 
-  it("measures using the iris as a ruler", () => {
+  it("measures all four dimensions using the iris as a ruler", () => {
     const pts = Array.from({ length: 478 }, () => ({ x: 0, y: 0 }));
-    // iris 0.0117 wide in normalized units on a 1000 px image = 11.7 px = 11.7 mm => 1 px per mm
+    // iris 11.7 px wide on a 1000 px image => 1 px per mm
     pts[469] = { x: 0.3, y: 0.4 };
     pts[471] = { x: 0.3117, y: 0.4 };
     pts[474] = { x: 0.6, y: 0.4 };
@@ -82,10 +93,15 @@ describe("Mask matching", () => {
     pts[129] = { x: 0.483, y: 0.55 };
     pts[358] = { x: 0.517, y: 0.55 };
     pts[168] = { x: 0.5, y: 0.42 };
+    pts[2] = { x: 0.5, y: 0.47 };
+    pts[17] = { x: 0.5, y: 0.498 };
+    pts[10] = { x: 0.5, y: 0.35 };
     pts[152] = { x: 0.5, y: 0.535 };
     const r = measureFromLandmarks(pts, 1000, 1000)!;
     expect(r.noseWidthMm).toBeCloseTo(34, 0);
-    expect(r.faceHeightMm).toBeCloseTo(115, 0);
+    expect(r.noseHeightMm).toBeCloseTo(50, 0);
+    expect(r.bridgeToLipMm).toBeCloseTo(86, 0);
+    expect(r.faceHeightMm).toBeCloseTo(185, 0);
   });
 });
 
@@ -126,7 +142,7 @@ describe("Risk and the demo story", () => {
     const { state, fit } = saveFit(
       seedState(NOW),
       "mike",
-      { noseWidthMm: 35, faceHeightMm: 118, source: "camera" },
+      { noseWidthMm: 35, noseHeightMm: 50, bridgeToLipMm: 86, faceHeightMm: 185, source: "camera" },
       { sleepPosition: "side", concern: "mask_leak", mouthBreather: false },
       NOW,
     );

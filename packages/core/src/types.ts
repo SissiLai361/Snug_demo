@@ -6,7 +6,8 @@ export type Symptom =
   | "none";
 
 export type SleepPosition = "side" | "back" | "stomach";
-export type MaskType = "nasal_pillows" | "nasal" | "full_face";
+/** The four main CPAP mask styles. Each seals on a different part of the face. */
+export type MaskType = "nasal_pillows" | "nasal" | "oronasal" | "total_face";
 export type MaskSize = "S" | "M" | "L";
 export type Phase = "start" | "optimize";
 /** Snug patient packages, as proposed on the Snug website. */
@@ -27,7 +28,13 @@ export interface CheckIn {
 }
 
 export interface FitMeasurements {
+  /** Across the nostrils (alae): sizes nasal pillows. */
   noseWidthMm: number;
+  /** Nose bridge (nasion) to the base of the nose (subnasale): sizes nasal masks. */
+  noseHeightMm: number;
+  /** Nose bridge to just below the lower lip: sizes oronasal (full-face) masks. */
+  bridgeToLipMm: number;
+  /** Top of forehead to chin: sizes total-face masks. */
   faceHeightMm: number;
   /** "camera" when measured by Snug Fit, "manual" when typed in. */
   source: "camera" | "manual";
@@ -40,12 +47,27 @@ export interface FitPreferences {
   mouthBreather: boolean;
 }
 
+export type FitRating = "Best match" | "Good option" | "Possible" | "Less suited";
+
+/** How one mask style scores for this person, and its size. */
+export interface StyleOption {
+  maskType: MaskType;
+  size: MaskSize;
+  score: number;
+  rating: FitRating;
+  /** The measurement this style is sized from, in words. */
+  sizedBy: string;
+  notes: string[];
+}
+
 export interface FitRecommendation {
   maskType: MaskType;
   size: MaskSize;
   chinStrap: boolean;
   alternative: MaskType | null;
   reasons: string[];
+  /** All four styles, best first. */
+  options: StyleOption[];
 }
 
 export interface FitResult extends FitRecommendation {

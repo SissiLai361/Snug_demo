@@ -19,7 +19,10 @@ const HIGHLIGHT = new Set<number>([
   LANDMARK.noseAlaLeft,
   LANDMARK.noseAlaRight,
   LANDMARK.nasion,
+  LANDMARK.subnasale,
+  LANDMARK.lowerLip,
   LANDMARK.chin,
+  LANDMARK.foreheadTop,
   ...LANDMARK.leftIrisEdges,
   ...LANDMARK.rightIrisEdges,
 ]);
@@ -54,8 +57,12 @@ export function FaceScanner({ onMeasured }: { onMeasured: (m: FitMeasurements) =
       await video.play();
       setStatus("scanning");
 
-      const noses: number[] = [];
-      const heights: number[] = [];
+      const samples: Record<"noseWidthMm" | "noseHeightMm" | "bridgeToLipMm" | "faceHeightMm", number[]> = {
+        noseWidthMm: [],
+        noseHeightMm: [],
+        bridgeToLipMm: [],
+        faceHeightMm: [],
+      };
       let raf = 0;
       let lastTime = -1;
       let finished = false;
@@ -89,15 +96,17 @@ export function FaceScanner({ onMeasured }: { onMeasured: (m: FitMeasurements) =
         }
         const m = measureFromLandmarks(pts, canvas.width, canvas.height);
         if (!m || finished) return;
-        noses.push(m.noseWidthMm);
-        heights.push(m.faceHeightMm);
+        for (const k of Object.keys(samples) as (keyof typeof samples)[]) samples[k].push(m[k]);
         setLive(m);
-        setCount(noses.length);
-        if (noses.length >= SAMPLES_NEEDED) {
+        setCount(samples.noseWidthMm.length);
+        if (samples.noseWidthMm.length >= SAMPLES_NEEDED) {
           finished = true;
+          const med = (k: keyof typeof samples) => Math.round(median(samples[k]) * 10) / 10;
           const result: FitMeasurements = {
-            noseWidthMm: Math.round(median(noses) * 10) / 10,
-            faceHeightMm: Math.round(median(heights) * 10) / 10,
+            noseWidthMm: med("noseWidthMm"),
+            noseHeightMm: med("noseHeightMm"),
+            bridgeToLipMm: med("bridgeToLipMm"),
+            faceHeightMm: med("faceHeightMm"),
             source: "camera",
           };
           setLive(result);
@@ -126,8 +135,10 @@ export function FaceScanner({ onMeasured }: { onMeasured: (m: FitMeasurements) =
       </div>
       {(status === "scanning" || status === "done") && live && (
         <div className="readout">
-          <span>Nose width <strong>{live.noseWidthMm.toFixed(1)} mm</strong></span>
-          <span>Face height <strong>{live.faceHeightMm.toFixed(1)} mm</strong></span>
+          <span>Nose width <strong>{live.noseWidthMm.toFixed(0)}</strong></span>
+          <span>Nose height <strong>{live.noseHeightMm.toFixed(0)}</strong></span>
+          <span>Bridge–lip <strong>{live.bridgeToLipMm.toFixed(0)}</strong></span>
+          <span>Face <strong>{live.faceHeightMm.toFixed(0)} mm</strong></span>
           <span className="muted small">{status === "done" ? "Done ✓" : `Hold still… ${count}/${SAMPLES_NEEDED}`}</span>
         </div>
       )}

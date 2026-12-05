@@ -25,7 +25,7 @@ Today's tools are tied to one machine brand and see only machine data. Nobody he
 
 | Product | What it does | In this repo |
 |---|---|---|
-| **Snug Fit** | Phone face scan + sleep position + comfort concern → a matched mask type and size, across brands | ✅ Working prototype |
+| **Snug Fit** | Phone face scan + sleep position + comfort concern → compares all four mask styles (nasal pillows, nasal, oronasal/full face, total face) and sizes each one, across brands | ✅ Working prototype |
 | **Snug Night Coach** | 10-second morning check-in → one clear next step, a fit-check request, 90-day progress | ✅ Working prototype |
 | **Snug Care Console** | Supplier workspace: patients ranked by dropout risk with the reasons shown, one-click fixes, live updates | ✅ Working prototype |
 | Snug Clip, Custom, Adapt, Detect, Air | Mask sensor, custom cushions, adaptive therapy, screening, integrated PAP | Concepts on the [product website](apps/web/public/site/index.html) |
@@ -65,7 +65,7 @@ The face scan uses your webcam (browsers allow it on `localhost`). Phones only a
 Other commands:
 
 ```bash
-npm test        # 20 automated tests (core logic + server)
+npm test        # 21 automated tests (core logic + server)
 npm run build   # production build
 npm start       # serves everything on http://localhost:8787
 ```
@@ -82,7 +82,7 @@ If no server is reachable, the web app runs in **demo mode**: data stays in that
 ## Demo walkthrough (about 60 seconds)
 
 1. Open `/demo` (or `/care` on a laptop and `/patient` on a phone). Click **Reset demo**.
-2. **Fit tab:** start the face scan. Snug finds 478 face points on the device and measures nose width and face height. Choose *Side* and *Mask leaked*, then **Get my mask match** → *Nasal pillows, size M*.
+2. **Fit tab:** start the face scan. Snug finds 478 face points on the device and takes four measurements. Choose *Side* and *Mask leaked*, then **Compare mask styles** → *Nasal pillows, size M*, with all four styles rated underneath.
 3. **Night Coach tab:** set hours to **2.6**, tap **Dry mouth** and **Mask leaked**, comfort **3**, then **Get my insight**. The coach explains that air is escaping through the mouth and suggests a chin strap. Tap **Request a fit check**.
 4. **Care Console:** Mike jumps to the top as **Follow up**, with each reason and its points listed. Click **Ship chin strap** and his score drops.
 
@@ -105,7 +105,16 @@ apps/web        React + TypeScript + Vite: patient app, Care Console,
 ```
 
 - **Face measurement** (`apps/web/src/patient/FaceScanner.tsx`, `packages/core/src/maskFit.ts`): Google's MediaPipe Face Landmarker runs in the browser and returns 478 points. The human iris is about 11.7 mm wide in almost all adults, so we use it as a built-in ruler to turn pixels into millimetres, then take the median of 30 frames. No image leaves the device.
-- **Mask matching** (`maskFit.ts`): readable rules combine the measurements with sleep position, main concern and mouth breathing. The size thresholds are demo values, not a validated fitting tool.
+- **Mask matching across four styles** (`maskFit.ts`): each style seals on a different part of the face, so each is scored and sized differently:
+
+  | Style | Seals on | Sized from |
+  |---|---|---|
+  | Nasal pillows | Nostrils | Nose width |
+  | Nasal | Nose bridge and upper lip | Nose bridge to base of nose |
+  | Oronasal (full face) | Nose bridge to below the lower lip | Nose bridge to below the lower lip |
+  | Total face | Around the edge of the face | Forehead to chin |
+
+  Readable rules score every style for the person's sleep position, mouth breathing and main concern (for example, claustrophobia favours nasal pillows; mouth breathing favours oronasal; nose-bridge pressure favours pillows or total face), and the app shows all four with a rating and the reasons. Thresholds and weights are demo values, not a validated fitting tool.
 - **Night Coach** (`coach.ts`): deterministic rules, so every reply is predictable and reviewable. No generative AI is used in this prototype.
 - **Dropout-risk score** (`risk.ts`): plain rules, each with points and a reason a supplier can read: low or falling use, recent symptoms, low comfort, time left in the 90-day window, large weight change and open fit-check requests. A recent supplier fix lowers the score. Illustrative weights, not a validated clinical model.
 - **Medicare rule** (`adherence.ts`): 4+ hours on at least 21 of any 30 consecutive nights within the first 90. Real coverage has other conditions too.

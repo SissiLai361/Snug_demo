@@ -32,7 +32,7 @@ export function seedState(now: Date = new Date()): SnugState {
     plan: "Optimize",
     currentNight: 731,
     sleepPosition: "back",
-    currentMask: "full_face",
+    currentMask: "oronasal",
     weightChangePct: -15,
     nights: nights([6.8, 6.5, 6.9, 6.4, 6.1, 6.6, 6.2, 5.8, 5.4, 5.6, 5.0, 4.8, 4.9, 4.4], 717),
     checkins: [
