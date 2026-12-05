@@ -105,6 +105,8 @@ The open-source MaskDesign code is a possible starting point for steps C–E; it
 
 A mask-mounted IMU cannot prove on its own that air is leaking; movement is compared with the leak measured by the PAP machine. The Clip starts as an external accessory that does not interfere with airflow, intentional exhaust vents or safety mechanisms.
 
+Proposed hardware block diagram, on-chip signal pipeline, fusion rule with PAP leak data, and power and data budgets: [README §2.2](../README.md#22-snug-clip-how-the-sensor-works-proposed-hardware).
+
 ### 3.3 Snug Air: future PAP machine
 
 Air intake → filter → motor and blower → heated humidifier → patient interface, with pressure and flow sensing feeding an embedded controller. Engineering targets (not demonstrated): lower vibration and noise, more consistent pressure during breathing changes or leaks, personalized humidification, and tighter coordination between interface, sensors and algorithms.

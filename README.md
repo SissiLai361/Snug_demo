@@ -83,6 +83,58 @@ Snug's mask personalization builds on published work in computational mask desig
 
 **What Snug adds:** reaching this from a phone. Today, Snug Fit takes four iris-scaled measurements to choose the mask style and size. Next, it will scan several expressions, build a 3D face mesh and simulate cushion compression to choose the fit with the lowest, most even pressure. That is the foundation for Snug Custom. Details and the full comparison: [Prior work](docs/TECHNICAL_DESIGN.md#prior-work-we-build-on) · [References](#14-references).
 
+### 2.2 Snug Clip: how the sensor works (proposed hardware)
+
+> **Status: design only. No Clip hardware has been built.** Part numbers are examples of the component class; all power and data numbers are engineering estimates to be measured on a prototype.
+
+Snug Clip is a small sensor that clips onto the **outside of the mask frame**. It sits outside the airflow path and never covers the exhaust vents, so it cannot affect therapy. Its job is to answer one question the PAP machine cannot: *when the machine sees a leak, was it the mask moving?*
+
+```mermaid
+flowchart LR
+    subgraph CLIP["Snug Clip (on mask frame)"]
+        IMU["6-axis IMU<br/>accel + gyro<br/>e.g. BMI270"] --> MCU
+        RH["Temp + humidity<br/>e.g. SHT40"] --> MCU
+        FSR["Optional force sensor<br/>(cushion contact)"] -.-> MCU
+        MCU["BLE microcontroller<br/>e.g. nRF52 series<br/>on-device features"] --> FLASH["Flash<br/>~30 KB / night"]
+        BAT["Coin cell or<br/>small Li-Po"] --> MCU
+    end
+    MCU -- "BLE sync<br/>in the morning" --> PHONE["Snug app"]
+    PAP["PAP machine data<br/>leak · usage · AHI"] --> PHONE
+    PHONE --> FUSE["Fusion: was the leak<br/>caused by mask movement?"]
+    FUSE --> COACH["Night Coach +<br/>Care Console"]
+```
+
+**Signal pipeline on the chip.** Raw sensor data stays on the Clip. It saves only a small summary for each 30-second window.
+
+| Stage | Method | Output |
+|---|---|---|
+| Sampling | IMU at 25 Hz in low-power mode; temp/humidity once every 30 s | Raw samples (never stored) |
+| Gravity / motion split | Low-pass filter the accelerometer to get gravity $\mathbf{g}$ (mask orientation); high-pass to get motion $\mathbf{a}_{\text{dyn}} = \mathbf{a} - \mathbf{g}$ | Orientation + motion |
+| Mask shift | Tilt change from the start of the night: $\Delta\theta = \arccos\!\left(\hat{\mathbf{g}}_t \cdot \hat{\mathbf{g}}_0\right)$ | Degrees the mask has rotated on the face |
+| Movement events | Activity $= \mathrm{RMS}\lVert\mathbf{a}_{\text{dyn}}\rVert$ per window; an event is a jump above the patient's own baseline (wake-on-motion interrupt keeps the chip asleep otherwise) | Event count + timestamps |
+| Sleep position | Gravity direction → back / left / right / stomach | Position per window |
+| Microclimate | Humidity and temperature trend near the mask | Dryness indicator (hypothesis to test) |
+| Storage | ~32 bytes per 30-s window → **≈ 30 KB per 8-hour night** (raw 6-axis data would be ≈ 8.6 MB) | Compact night log |
+
+**Fusion with the PAP machine.** Movement alone does not prove a leak. In the app, each leak episode reported by the machine is matched in time with Clip events:
+
+$$
+P(\text{mask-caused leak}) \;\uparrow\; \text{when}\;\; \text{leak}_t > \text{threshold} \;\wedge\; \big(\text{movement event within } \pm 60\,\text{s} \;\vee\; \Delta\theta > \theta_{\max}\big)
+$$
+
+If leaks line up with movement or a side-sleeping position, the problem is the **interface**, so Snug suggests a refit, a different mask style or a strap change. If leaks happen while the mask is still, the problem is more likely the mouth opening or pressure, so Snug suggests a chin strap or a supplier review. This rule-based first version can later be replaced by the learned classifier in [docs/TECHNICAL_DESIGN.md §4](docs/TECHNICAL_DESIGN.md#4-algorithm-design).
+
+**Power budget (estimate).** The IMU uses tens of µA in low-power mode, and the chip sleeps between windows. Bluetooth runs only during the morning sync.
+
+$$
+\text{battery life} \approx \frac{C_{\text{battery}}}{I_{\text{night}}\, t_{\text{night}} + I_{\text{day}}\, t_{\text{day}}}
+= \frac{220\ \text{mAh (CR2032)}}{100\,\mu\text{A}\times 8\,\text{h} + 5\,\mu\text{A}\times 16\,\text{h}} \approx 250\ \text{nights}
+$$
+
+The 100 µA night average is an assumption that leaves headroom. The target is **more than 3 months per battery**, matching a typical cushion replacement cycle.
+
+**Design constraints.** Under 10 g so it doesn't pull the mask. No contact with skin or airflow. Mounts on the four mask styles through style-specific adapters. Wipe-clean housing. Therapy must keep working normally if the Clip is missing, flat or disconnected.
+
 ## 3. What is built and what is proposed
 
 | Product | What it does | Status |
