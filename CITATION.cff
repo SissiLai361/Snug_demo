@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you refer to this project, please cite it as below."
+title: "Snug: Personalized CPAP Comfort and Adherence Support"
+type: software
+authors:
+  - family-names: Lai
+    given-names: Yijun
+    affiliation: Johns Hopkins University
+  - family-names: Dong
+    given-names: Katherine
+    affiliation: Johns Hopkins University
+repository-code: "https://github.com/SissiLai361/Snug_demo"
+date-released: "2026-12-05"
+keywords:
+  - sleep apnea
+  - CPAP
+  - adherence
+  - mask fitting
+  - computer vision
+  - digital health
+abstract: >-
+  Hackathon prototype (JHU WiCS Hackathon 2026) of a CPAP comfort and adherence
+  platform: on-device facial measurement that scores and sizes four mask styles,
+  a rule-based morning check-in coach, and a supplier console that ranks patients
+  by a transparent dropout-risk score with live sync. Not a medical device.

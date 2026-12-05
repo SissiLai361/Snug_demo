@@ -1,47 +1,162 @@
 <p align="center">
-  <img src="apps/web/public/snug-mark.svg" width="96" alt="Snug logo" />
+  <img src="docs/snug-logo.png" width="180" alt="Snug logo" />
 </p>
 
 <h1 align="center">Snug</h1>
-<p align="center"><b>Sleep apnea treatment you don't feel.</b><br/>
-Johns Hopkins University · WiCS Hackathon 2026</p>
 
-Snug helps people stay on CPAP through their first 90 nights. It fits the mask right on night one, hears how each night actually felt, and turns every comfort problem into a fix, coordinated with the patient's equipment supplier. It works with any CPAP brand.
+<p align="center">
+  <b>Sleep apnea treatment you don't feel.</b><br/>
+  Personalized respiratory therapy through multimodal sensing and intelligent mechanical design.<br/>
+  <i>Johns Hopkins University · WiCS Hackathon 2026</i>
+</p>
+
+<p align="center">
+  <a href="https://github.com/SissiLai361/Snug_demo/actions/workflows/ci.yml"><img src="https://github.com/SissiLai361/Snug_demo/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+  <img src="https://img.shields.io/badge/status-hackathon%20prototype-f58f7c" alt="Status: hackathon prototype" />
+  <img src="https://img.shields.io/badge/TypeScript-5-1f2a4d" alt="TypeScript 5" />
+  <img src="https://img.shields.io/badge/Node.js-%E2%89%A520-1f2a4d" alt="Node.js 20 or newer" />
+  <img src="https://img.shields.io/badge/not%20a%20medical%20device-research%20use%20only-lightgrey" alt="Not a medical device" />
+</p>
+
+Snug helps people stay on CPAP through their first 90 nights and beyond. It fits the mask right on night one, hears how each night actually felt, and turns every comfort problem into a fix coordinated with the patient's equipment supplier, for any CPAP brand. Long term, Snug combines a custom mask interface, mask-mounted sensing and adaptive algorithms into one respiratory therapy ecosystem.
 
 ![Snug live demo: patient app and Care Console side by side](docs/screenshots/demo-side-by-side.png)
 
+## Contents
+
+1. [The problem](#1-the-problem)
+2. [Technical thesis](#2-technical-thesis)
+3. [What is built and what is proposed](#3-what-is-built-and-what-is-proposed)
+4. [System architecture](#4-system-architecture)
+5. [Methods](#5-methods)
+6. [Validation](#6-validation)
+7. [Quick start](#7-quick-start)
+8. [Demo walkthrough](#8-demo-walkthrough)
+9. [Repository structure](#9-repository-structure)
+10. [Business model](#10-business-model)
+11. [Intended use, safety and privacy](#11-intended-use-safety-and-privacy)
+12. [Roadmap](#12-roadmap)
+13. [Team](#13-team)
+14. [References](#14-references)
+15. [Citation](#15-citation)
+
 ---
 
-## The problem
+## 1. The problem
 
 - Obstructive sleep apnea affects an estimated **80 million Americans**, and most are undiagnosed.
-- CPAP works, but many patients stop. In a French national study of **480,000** new users, **23%** stopped within a year; in a US study of **789,260** patients, about **1 in 4** missed Medicare's adherence target.
-- The main reason is the **mask**: leaks and dry mouth top the list of complaints, and leaks patients feel often don't match what the machine records.
-- When a patient quits early, the **equipment supplier** loses Medicare payments too: coverage depends on using CPAP 4+ hours a night on 21 of 30 nights in the first 90.
+- CPAP works, but many patients stop. In a French national study of **480,000** new users, **23%** stopped within a year. In a US telemonitoring study of **789,260** patients, about **1 in 4** missed Medicare's adherence criterion.
+- The main reason is the **mask**: leaks and dry mouth top the list of complaints, and the leaks patients feel often don't match what the machine records.
+- When a patient quits early, the **equipment supplier** loses too: Medicare coverage depends on use of 4+ hours on 21 of 30 nights within the first 90.
 
 Today's tools are tied to one machine brand and see only machine data. Nobody hears the patient early enough to fix the fit.
 
-## What Snug does
+## 2. Technical thesis
 
-| Product | What it does | In this repo |
+| Pillar | Goal | Status |
 |---|---|---|
-| **Snug Fit** | Phone face scan + sleep position + comfort concern → compares all four mask styles (nasal pillows, nasal, oronasal/full face, total face) and sizes each one, across brands | ✅ Working prototype |
-| **Snug Night Coach** | 10-second morning check-in → one clear next step, a fit-check request, 90-day progress | ✅ Working prototype |
-| **Snug Care Console** | Supplier workspace: patients ranked by dropout risk with the reasons shown, one-click fixes, live updates | ✅ Working prototype |
-| Snug Clip, Custom, Adapt, Detect, Air | Mask sensor, custom cushions, adaptive therapy, screening, integrated PAP | Concepts on the [product website](apps/web/public/site/index.html) |
+| **Mechanical personalization** | A patient-specific interface that minimizes leakage, facial pressure and interference with sleep position | Face measurement and four-style mask matching built; custom cushion proposed |
+| **Multimodal sensing** | Combine PAP machine data, a mask-mounted sensor (Snug Clip) and compatible wearables | Patient-reported comfort built; sensors proposed |
+| **Adaptive intelligence** | Tell breathing problems apart from mask problems and personalize support within validated safety limits | Rule-based coach and risk score built; sensor fusion and adaptive control proposed |
 
-Snug never diagnoses and never changes therapy settings. It recommends; a supplier or clinician decides.
+Auto-adjusting pressure, humidification and leak compensation already exist in commercial machines. **Snug's differentiation is how the interface, the sensing and the algorithms work together**, starting with what the machine cannot measure: how the night felt to the patient. Full engineering plan: **[docs/TECHNICAL_DESIGN.md](docs/TECHNICAL_DESIGN.md)**.
 
-## What's in this repository
+## 3. What is built and what is proposed
 
-1. **A working prototype** (`apps/web`, `server`, `packages/core`): the patient app (Snug Fit + Night Coach) and the Care Console, kept in sync live, so a check-in on a phone moves the patient up the supplier's queue within a second.
-2. **The product website** (`apps/web/public/site/index.html`, served at `/site/index.html`): the full vision built by our team, including care packages, the product portfolio, the Comfort Graph and an insurance cost estimator. Its tools are illustrative simulations.
+| Product | What it does | Status |
+|---|---|---|
+| **Snug Fit** | Phone face scan (478 landmarks, iris-scaled) → four facial measurements → scores and sizes all four mask styles: nasal pillows, nasal, oronasal (full face), total face | ✅ Working prototype |
+| **Snug Night Coach** | 10-second morning check-in → one clear next step, a fit-check request, progress toward Medicare's 90-day criterion | ✅ Working prototype |
+| **Snug Care Console** | Supplier workspace: patients ranked by a transparent dropout-risk score, one-click fixes, live updates | ✅ Working prototype |
+| Snug Custom | Patient-specific silicone cushion on a reusable frame (scan → geometry → parametric CAD → simulation → manufacture) | 📐 Proposed |
+| Snug Clip | External mask accessory: IMU, temperature, humidity, BLE | 📐 Proposed |
+| Snug Adapt | Multimodal fusion to separate mask problems from respiratory events; personalized support | 📐 Proposed |
+| Snug Air | Future PAP machine with a fast embedded control loop and independent safety controls | 📐 Proposed |
 
-## Try it
+Also in this repository: the team's **product website** ([`/site/index.html`](apps/web/public/site/index.html): packages, portfolio, insurance estimator) and the illustrated **technical design** ([`/site/technical-design.html`](apps/web/public/site/technical-design.html)). Their interactive tools are simulations.
 
-**Online:** _[add your deployed link here]_ (see "Deploy" below).
+## 4. System architecture
 
-**On your own computer:** requires [Node.js](https://nodejs.org) 20 or newer.
+### 4.1 Prototype (built)
+
+```mermaid
+flowchart LR
+    subgraph Phone["Patient phone (browser)"]
+        CAM[Front camera] --> FL["MediaPipe Face Landmarker<br/>478 landmarks, on device"]
+        FL --> FIT["Snug Fit<br/>iris-scaled measurements<br/>four-style scoring + sizing"]
+        CHK["Night Coach<br/>morning check-in"] --> COACH["Coach rules<br/>one next step"]
+    end
+    subgraph Core["@snug/core (shared TypeScript)"]
+        RULES["maskFit · coach · risk · adherence<br/>pure state functions"]
+    end
+    subgraph Server["Node.js server"]
+        API["Express REST API<br/>input validation"] --> STATE[(In-memory demo state)]
+        STATE --> WS["WebSocket broadcast<br/>state + risk scores"]
+    end
+    subgraph Supplier["Supplier laptop"]
+        CONSOLE["Care Console<br/>risk-ranked queue, actions"]
+    end
+    FIT -- measurements only --> API
+    COACH -- check-in --> API
+    WS --> CONSOLE
+    CONSOLE -- action --> API
+    RULES -. used by .- FIT
+    RULES -. used by .- API
+```
+
+No camera image leaves the phone: only the four measurements are sent. Without a server, the browser runs the same core functions locally ("demo mode").
+
+### 4.2 Proposed system
+
+```mermaid
+flowchart TB
+    AIR["Snug Air<br/>pressure · airflow · leak"] --> FUSION
+    CLIP["Snug Clip<br/>mask motion · humidity"] --> FUSION
+    WEAR["Optional wearable<br/>SpO₂ · heart rate · movement"] --> FUSION
+    FUSION["Fusion engine<br/>sync · signal quality · fusion"] --> ADAPT["Snug Adapt + Comfort Graph<br/>patient-state estimation"]
+    ADAPT --> CARE["Patient and care team"]
+    ADAPT --> CTRL["Future PAP controller<br/>independent safety controls"]
+```
+
+Two feedback loops: a **fast** embedded loop that keeps prescribed pressure safe without cloud or AI, and a **slow** personalization loop that learns from longitudinal feedback. The prototype's check-in → coach → supplier fix → outcome cycle is a first, rule-based version of the slow loop. Details in [TECHNICAL_DESIGN.md](docs/TECHNICAL_DESIGN.md#5-closed-loop-control).
+
+## 5. Methods
+
+Summary below; formulas, landmark indices and every rule table are in **[docs/METHODS.md](docs/METHODS.md)**.
+
+**Iris-scaled facial measurement.** The visible iris is about 11.7 mm across in adults, so it serves as an on-face ruler:
+
+$$
+d_{\text{mm}}(a,b) = \frac{11.7}{\bar{w}_{\text{iris}}}\,\lVert p_a - p_b \rVert
+$$
+
+where $\bar{w}_{\text{iris}}$ is the mean pixel width of both irises. Each measurement is the median over 30 frames.
+
+| Mask style | Seals on | Sized from |
+|---|---|---|
+| Nasal pillows | Nostrils | Nose width |
+| Nasal | Nose bridge and upper lip | Nasion to subnasale |
+| Oronasal (full face) | Nose bridge to below the lower lip | Nasion to below the lower lip |
+| Total face | Edge of the face | Forehead to chin |
+
+**Mask-style scoring:** each style earns points for sleep position, mouth breathing and the main concern (for example, claustrophobia favours nasal pillows; mouth breathing favours oronasal). **Night Coach:** deterministic rules, one next step per check-in, never changes therapy settings. **Risk score:** additive points with a readable reason for each (low or falling use, symptoms, comfort, time left in the 90-day window, weight change, open requests, recent fixes). **Adherence:** 4+ hours on ≥ 21 of any 30 consecutive nights within the first 90.
+
+All thresholds and weights are demo values chosen for explainability, not clinically fitted parameters.
+
+## 6. Validation
+
+Nothing is clinically validated yet. **[docs/VALIDATION.md](docs/VALIDATION.md)** sets out the plan:
+
+| Stage | Question | Metrics |
+|---|---|---|
+| Bench | How accurate are camera measurements vs a caliper? | Mean absolute error, Bland–Altman, ICC |
+| Sizing | Does Snug choose the same size as manufacturer gauges? | % agreement, Cohen's kappa |
+| Pilot (n ≈ 50) | Does Snug improve 90-day adherence vs usual care? | Medicare adherence rate, refits, time to fix, risk-score AUC |
+| Software | Does it stay within its safety boundaries? | Automated tests on every change (CI) |
+
+## 7. Quick start
+
+**Requirements:** [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
 git clone https://github.com/SissiLai361/Snug_demo.git
@@ -50,7 +165,7 @@ npm install
 npm run dev
 ```
 
-Keep that terminal open. While it is running, these pages work in your browser (they will not open from GitHub, because they point to your own computer):
+Keep that terminal open. While it is running, open these in your browser (they point to your own computer, so they will not open from GitHub):
 
 | Page | Local address |
 |---|---|
@@ -59,69 +174,65 @@ Keep that terminal open. While it is running, these pages work in your browser (
 | Patient app | http://localhost:5173/patient |
 | Care Console | http://localhost:5173/care |
 | Product website | http://localhost:5173/site/index.html |
-
-The face scan uses your webcam (browsers allow it on `localhost`). Phones only allow the camera on HTTPS sites, so to use a real phone, deploy first.
+| Technical design | http://localhost:5173/site/technical-design.html |
 
 Other commands:
 
 ```bash
-npm test        # 21 automated tests (core logic + server)
+npm test        # unit and API tests (core logic + server)
 npm run build   # production build
 npm start       # serves everything on http://localhost:8787
 ```
 
-If no server is reachable, the web app runs in **demo mode**: data stays in that browser and syncs between its tabs. The badge in the corner shows which mode you're in.
+The face scan uses your webcam (browsers allow it on `localhost`). Phones allow the camera only on HTTPS sites, so deploy first to use a phone.
 
 ### Deploy
 
 | Option | Best for | How |
 |---|---|---|
-| **Netlify** (static) | A link judges can open any time | Add new site → Import from GitHub → this repo. `netlify.toml` sets everything. Runs in demo mode (no phone-to-laptop sync). |
-| **Render** (with server) | Presenting with a real phone and a laptop | New → Blueprint → this repo. `render.yaml` sets everything. Live sync between devices. The free tier sleeps when idle; open it a minute early. |
+| **Netlify** (static) | A link anyone can open | Import this repo; [`netlify.toml`](netlify.toml) sets everything. Runs in demo mode (data stays in each browser). |
+| **Render** (with server) | Presenting with a real phone and a laptop | New → Blueprint → this repo; [`render.yaml`](render.yaml) sets everything. Live sync between devices. |
 
-## Demo walkthrough (about 60 seconds)
+## 8. Demo walkthrough
 
-1. Open `/demo` (or `/care` on a laptop and `/patient` on a phone). Click **Reset demo**.
-2. **Fit tab:** start the face scan. Snug finds 478 face points on the device and takes four measurements. Choose *Side* and *Mask leaked*, then **Compare mask styles** → *Nasal pillows, size M*, with all four styles rated underneath.
-3. **Night Coach tab:** set hours to **2.6**, tap **Dry mouth** and **Mask leaked**, comfort **3**, then **Get my insight**. The coach explains that air is escaping through the mouth and suggests a chin strap. Tap **Request a fit check**.
-4. **Care Console:** Mike jumps to the top as **Follow up**, with each reason and its points listed. Click **Ship chin strap** and his score drops.
+1. Open `/demo` (or `/care` on a laptop and `/patient` on a phone) and click **Reset demo**.
+2. **Fit:** start the face scan, choose *Side* and *Mask leaked*, then **Compare mask styles** → *Nasal pillows, size M*, with all four styles rated and explained.
+3. **Night Coach:** hours **2.6**, tap **Dry mouth** and **Mask leaked**, comfort **3**, then **Get my insight** → "Air is escaping through your mouth…" → **Request a fit check**.
+4. **Care Console:** Mike moves to **Follow up** with each reason and its points. Click **Ship chin strap** and his score drops.
 
-The demo patients are fictional: **Mike**, 53, newly diagnosed (Snug Start); **Sarah**, 47, two years on therapy after losing 15% of her weight (Snug Optimize); plus Ana and Luis.
+Demo patients are fictional: **Mike**, 53, newly diagnosed (Snug Start); **Sarah**, 47, two years on therapy after losing 15% of her weight (Snug Optimize); plus Ana and Luis.
 
 | Patient app | Care Console |
 |---|---|
 | ![Patient app screens](docs/screenshots/patient-app.png) | ![Care Console](docs/screenshots/care-console.png) |
 
-## How it works
+## 9. Repository structure
 
 ```
-packages/core   Shared TypeScript logic, used by both server and browser:
-                mask matching, Night Coach rules, dropout-risk score,
-                Medicare adherence math, demo patients (with unit tests)
-server          Node.js + Express + WebSocket. Holds demo data in memory,
-                broadcasts every change, serves the built web app
-apps/web        React + TypeScript + Vite: patient app, Care Console,
-                side-by-side demo, and the product website
+Snug_demo/
+├── packages/core/          Shared TypeScript logic (used by server and browser)
+│   └── src/
+│       ├── maskFit.ts      Iris-scaled measurement, four-style scoring and sizing
+│       ├── coach.ts        Night Coach rules
+│       ├── risk.ts         Transparent dropout-risk score
+│       ├── adherence.ts    Medicare 21-of-30 window
+│       ├── store.ts        Pure state updates (check-in, fit, actions)
+│       ├── seed.ts         Fictional demo patients
+│       └── core.test.ts    Unit tests
+├── server/                 Express REST API + WebSocket live sync (+ API tests)
+├── apps/web/               React + Vite web app
+│   ├── src/patient/        Snug Fit (face scanner), Night Coach, Progress
+│   ├── src/care/           Care Console
+│   └── public/site/        Product website and technical design (static HTML)
+├── docs/                   METHODS, TECHNICAL_DESIGN, VALIDATION, screenshots
+├── .github/workflows/      Continuous integration (tests + build)
+├── netlify.toml            Static deploy
+└── render.yaml             Server deploy
 ```
 
-- **Face measurement** (`apps/web/src/patient/FaceScanner.tsx`, `packages/core/src/maskFit.ts`): Google's MediaPipe Face Landmarker runs in the browser and returns 478 points. The human iris is about 11.7 mm wide in almost all adults, so we use it as a built-in ruler to turn pixels into millimetres, then take the median of 30 frames. No image leaves the device.
-- **Mask matching across four styles** (`maskFit.ts`): each style seals on a different part of the face, so each is scored and sized differently:
+## 10. Business model
 
-  | Style | Seals on | Sized from |
-  |---|---|---|
-  | Nasal pillows | Nostrils | Nose width |
-  | Nasal | Nose bridge and upper lip | Nose bridge to base of nose |
-  | Oronasal (full face) | Nose bridge to below the lower lip | Nose bridge to below the lower lip |
-  | Total face | Around the edge of the face | Forehead to chin |
-
-  Readable rules score every style for the person's sleep position, mouth breathing and main concern (for example, claustrophobia favours nasal pillows; mouth breathing favours oronasal; nose-bridge pressure favours pillows or total face), and the app shows all four with a rating and the reasons. Thresholds and weights are demo values, not a validated fitting tool.
-- **Night Coach** (`coach.ts`): deterministic rules, so every reply is predictable and reviewable. No generative AI is used in this prototype.
-- **Dropout-risk score** (`risk.ts`): plain rules, each with points and a reason a supplier can read: low or falling use, recent symptoms, low comfort, time left in the 90-day window, large weight change and open fit-check requests. A recent supplier fix lowers the score. Illustrative weights, not a validated clinical model.
-- **Medicare rule** (`adherence.ts`): 4+ hours on at least 21 of any 30 consecutive nights within the first 90. Real coverage has other conditions too.
-
-## Business model (proposed)
-
-From our product website; all prices are proposed launch estimates and still need validation.
+Proposed launch pricing from the product website; all figures need validation.
 
 | Package | For | Proposed price |
 |---|---|---|
@@ -131,31 +242,56 @@ From our product website; all prices are proposed launch estimates and still nee
 | Snug 360 | Comprehensive ongoing support | $39/month launch rate |
 | Snug Family | Household add-on | +$8/month |
 
-The **Care Console** is licensed to equipment suppliers, whose revenue depends on patients passing the 90-day check. Hardware (Snug Clip $149, Snug Custom from $199) is planned.
+The **Care Console** is licensed to equipment suppliers, whose revenue depends on patients meeting the 90-day criterion. Planned hardware: Snug Clip ($149), Snug Custom (from $199).
 
-## Limitations and safety
+## 11. Intended use, safety and privacy
 
-- Hackathon prototype with **fictional patients**. Not a medical device and not for clinical use.
-- Demo data lives in server memory and resets on restart. No accounts, no real health data.
-- Hours of use are typed in; a real product would read them from the CPAP machine.
-- Measurements are approximate, and mask sizes vary by manufacturer. A supplier confirms every fit.
-- Snug does not diagnose, and never changes pressure or other therapy settings.
+**Intended use (prototype):** a hackathon demonstration of patient comfort support and supplier follow-up for adults using CPAP. **It is not a medical device**, is not intended to diagnose, treat or prevent any disease, and must not be used for clinical decisions.
 
-## Roadmap
+- **No therapy control:** Snug never changes pressure or other therapy settings. Recommendations are suggestions for a supplier or clinician to confirm.
+- **On-device face processing:** camera frames are processed in the browser and discarded; only four numeric measurements are sent.
+- **No real health data:** fictional patients only; state lives in memory (server) or `localStorage` (demo mode) and resets. No accounts or authentication.
+- **A production version would need:** HIPAA-compliant hosting, authentication and consent, encryption in transit and at rest, audit logs, and a regulatory assessment of each feature's intended use (for example, Snug Clip and any adaptive control would likely require FDA review).
 
-1. **Now:** Snug Fit, Night Coach and Care Console prototype (this repo).
-2. **Next 3 months:** interview equipment suppliers and CPAP users; recruit a clinical advisor and a pilot site.
-3. **By month 12:** a 50-patient pilot comparing 90-day use with usual care; first paid supplier trial; Snug Clip prototype.
-4. **Later:** custom cushions, FDA pathway for sensor features, insurer partnerships.
+## 12. Roadmap
 
-## Team
+1. **Now:** Snug Fit, Night Coach and Care Console prototype (this repository).
+2. **Next 3 months:** bench study of measurement accuracy; interviews with equipment suppliers and CPAP users; recruit a clinical advisor and a pilot site.
+3. **By month 12:** 50-patient pilot vs usual care; first paid supplier trial; Snug Clip prototype.
+4. **Later:** Snug Custom cushions, multimodal fusion research, regulatory pathway for sensor features, Snug Air.
 
-- **Yijun (Sissi) Lai**, product & engineering · JHU Electrical & Computer Engineering
-- **Katherine Dong**, clinical pilot & business · JHU Public Health & Economics
+## 13. Team
 
-## Sources
+| | Role | Background |
+|---|---|---|
+| **Yijun (Sissi) Lai** | Product & engineering | JHU Electrical & Computer Engineering; oxygen concentrator senior design project |
+| **Katherine Dong** | Clinical pilot & business | JHU Public Health & Economics; regulatory affairs, medtech marketing, clinical study start-up |
 
-- Pépin J-L et al. CPAP therapy termination rates by OSA phenotype: a French nationwide database analysis. *J Clin Med*, 2021.
-- Patel SR et al. Variability in CPAP adherence by age and sex in 789,260 US patients. *JCSM*, 2021. [PMC7803941](https://pmc.ncbi.nlm.nih.gov/articles/PMC7803941/)
-- Lebret M et al. Mask side-effects in long-term CPAP patients (InterfaceVent). *Respiratory Research*, 2021. [PubMed 33451313](https://pubmed.ncbi.nlm.nih.gov/33451313/)
-- CMS Local Coverage Determination for PAP devices for obstructive sleep apnea (L33718).
+## 14. References
+
+**Evidence**
+- Pépin J-L et al. CPAP therapy termination rates by OSA phenotype: a French nationwide database analysis. *Journal of Clinical Medicine*, 2021.
+- Variability in CPAP adherence by age and sex among 789,260 US patients (telemonitoring data). [PMC7803941](https://pmc.ncbi.nlm.nih.gov/articles/PMC7803941/)
+- Mask side-effects in long-term CPAP patients impact adherence and sleepiness: the InterfaceVent real-life study. *Respiratory Research*, 2021. [PubMed 33451313](https://pubmed.ncbi.nlm.nih.gov/33451313/)
+- CMS Local Coverage Determination L33718: Positive airway pressure devices for obstructive sleep apnea.
+
+**Tools and research resources**
+- Google MediaPipe Face Landmarker: [developers.google.com/mediapipe](https://developers.google.com/mediapipe/solutions/vision/face_landmarker)
+- [RingTool](https://github.com/thuhci/RingTool) and the [HealthRing dataset](https://zenodo.org/records/18426864): wearable signal processing reference
+- [PhysioNet CPAP Pressure and Flow Dataset](https://physionet.org/content/cpap-data-canterbury/1.0.1/) · [Comprehensive Polysomnography Dataset](https://physionet.org/content/cps-dataset-sleep/1.0.0/) · [National Sleep Research Resource](https://sleepdata.org/datasets)
+
+## 15. Citation
+
+If you refer to this project, please cite it as below (also available via GitHub's "Cite this repository", from [`CITATION.cff`](CITATION.cff)):
+
+```bibtex
+@software{snug2026,
+  title  = {Snug: Personalized CPAP Comfort and Adherence Support},
+  author = {Lai, Yijun and Dong, Katherine},
+  year   = {2026},
+  note   = {Johns Hopkins University, WiCS Hackathon 2026},
+  url    = {https://github.com/SissiLai361/Snug_demo}
+}
+```
+
+Contributions and feedback: see [CONTRIBUTING.md](CONTRIBUTING.md).

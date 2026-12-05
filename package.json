@@ -12,7 +12,7 @@
     "dev": "npm run build -w packages/core && concurrently -n server,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w apps/web\"",
     "build": "npm run build -w packages/core && npm run build -w apps/web && npm run build -w server",
     "start": "npm run start -w server",
-    "test": "npm run test -w packages/core && npm run test -w server"
+    "test": "npm run build -w packages/core && npm run test -w packages/core && npm run test -w server"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",
